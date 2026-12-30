@@ -1,0 +1,24 @@
+.{
+    .name = .component,
+    .version = "0.0.0",
+    .fingerprint = 0x49fea157d429ea66,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .ui = .{
+            .url = "git+https://github.com/unium-lab/ui.git#21d5feecb8aa0dec59da37309fd7202686ccd2f2",
+            .hash = "ui-0.0.0-hJp42YUVBADCuWAXP5cJmIMNLjVmYouoctwk_y3Y1j6z",
+        },
+        .zlinter = .{
+            .url = "git+https://github.com/KurtWagner/zlinter?ref=0.17.x#e1f92a1159a36fa301730596f742d0f66e60908d",
+            .hash = "zlinter-0.0.1-OjQ08aZsFgB3c_awcIosz3PylM-2Xui24XuPsEONY3n1",
+            .lazy = true,
+        },
+    },
+    .paths = .{
+        "LICENSE",
+        "assets",
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}
