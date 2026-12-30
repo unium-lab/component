@@ -1,6 +1,12 @@
 const std = @import("std");
 pub const ui = @import("ui");
 
+const icon_zig = @import("display/icon.zig");
+pub const filled = icon_zig.filled;
+pub const glyph = icon_zig.glyph;
+pub const icon = icon_zig.icon;
+pub const iconOf = icon_zig.iconOf;
+pub const Icon = @import("design/icons.zig").Icon;
 const ink = @import("shared/ink.zig");
 pub const Ink = ink.Ink;
 pub const themed = ink.themed;
