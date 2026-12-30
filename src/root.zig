@@ -1,6 +1,10 @@
 const std = @import("std");
 pub const ui = @import("ui");
 
+const button_zig = @import("control/button.zig");
+pub const button = button_zig.button;
+pub const fillButton = button_zig.fillButton;
+pub const ghostButton = button_zig.ghostButton;
 const icon_zig = @import("display/icon.zig");
 pub const filled = icon_zig.filled;
 pub const glyph = icon_zig.glyph;
