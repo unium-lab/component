@@ -1,10 +1,12 @@
 const std = @import("std");
 pub const ui = @import("ui");
 
+pub const at = @import("shared/bind.zig").at;
 const button_zig = @import("control/button.zig");
 pub const button = button_zig.button;
 pub const fillButton = button_zig.fillButton;
 pub const ghostButton = button_zig.ghostButton;
+pub const checkbox = @import("control/checkbox.zig").checkbox;
 const icon_zig = @import("display/icon.zig");
 pub const filled = icon_zig.filled;
 pub const glyph = icon_zig.glyph;
@@ -25,6 +27,7 @@ pub const text = text_zig.text;
 pub const tiny = text_zig.tiny;
 pub const title = text_zig.title;
 pub const tone = text_zig.tone;
+pub const toggle = @import("control/toggle.zig").toggle;
 pub const tokens = @import("design/tokens.zig");
 pub const fonts = tokens.fonts;
 pub const radius = tokens.radius;
