@@ -21,6 +21,7 @@ pub const Icon = @import("design/icons.zig").Icon;
 const ink = @import("shared/ink.zig");
 pub const Ink = ink.Ink;
 pub const themed = ink.themed;
+pub const scroll = @import("layout/scroll.zig").scroll;
 pub const slider = @import("control/slider.zig").slider;
 const text_zig = @import("display/text.zig");
 pub const bold = text_zig.bold;
