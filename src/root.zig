@@ -42,6 +42,10 @@ pub const scales = tokens.scales;
 pub const space = tokens.space;
 pub const Theme = tokens.Theme;
 pub const Tone = tokens.Tone;
+pub const Transition = tokens.Transition;
+const transition = @import("shared/transition.zig");
+pub const select = transition.select;
+pub const when = transition.when;
 
 test {
     std.testing.refAllDecls(@This());

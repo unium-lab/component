@@ -154,6 +154,18 @@ pub const calm = ui.spring(.{
     .stiffness = 900,
 });
 
+/// Content always fades in and out. This is what it does besides.
+pub const Transition = struct {
+    scale: f32 = 1,
+    from: ui.Point = .{},
+    duration: f32 = 0.15,
+    curve: ui.motion.Curve = .ease_out,
+
+    pub const fade: Transition = .{};
+    pub const pop: Transition = .{ .scale = 0.95 };
+    pub const slide: Transition = .{ .from = .{ .x = space.xl } };
+};
+
 pub const tracking: f32 = -0.02;
 
 pub const Weight = enum {

@@ -10,17 +10,12 @@ const part = @import("../shared/part.zig");
 const tokens = @import("../design/tokens.zig");
 const space = tokens.space;
 const Theme = tokens.Theme;
+const when = @import("../shared/transition.zig").when;
 
 pub const natural_width: f32 = 200;
 
 const inset = space.xs;
 const gap = space.xs;
-const hidden_scale: f32 = 0.95;
-const duration: f32 = 0.15;
-const fade = ui.tween(.{
-    .duration = duration,
-    .curve = .ease_out,
-});
 
 fn Option(comptime body: anytype, comptime chosen: anytype) type {
     return struct {
@@ -76,15 +71,12 @@ fn Combobox(
             .stroke(ui.animate(part.outlineOf, tokens.motion))
             .radius(tokens.radius.l);
 
-        const panel = ui.when(isOpen, ui.column(each(Row))
+        const panel = when(isOpen, .pop, ui.column(each(Row))
             .cross(.stretch)
             .padding(inset)
             .frame(.{ .width = width })
             .bg(surface)
-            .padding(ui.Insets.xy(0, gap)))
-            .linger(duration)
-            .scale(ui.animate(scaleOf, fade))
-            .opacity(ui.animate(opacityOf, fade));
+            .padding(ui.Insets.xy(0, gap)));
 
         pub const view = if (Target == void)
             @compileError("a combobox needs .bind")
@@ -264,14 +256,6 @@ fn Combobox(
 
         fn isOpen(self: *const Self) bool {
             return self.open;
-        }
-
-        fn opacityOf(self: *const Self) f32 {
-            return if (self.open) 1 else 0;
-        }
-
-        fn scaleOf(self: *const Self) f32 {
-            return if (self.open) 1 else hidden_scale;
         }
 
         fn surfaceOf(theme: *const Theme) Color {
