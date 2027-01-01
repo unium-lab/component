@@ -71,16 +71,16 @@ fn Button(
             .min_height = shape.height,
         });
 
-        const fillOf = switch (kind) {
-            .fill => part.accentOf,
-            .ghost => ghostOf,
-            .plain => part.sunkenOf,
+        const surface = switch (kind) {
+            .fill => part.face(content, part.accentOf, tokens.radius.l),
+            .ghost => part.face(content, ghostOf, tokens.radius.l),
+            .plain => part.outlined(content, part.sunkenOf, part.outlineOf, tokens.radius.l),
         };
 
         pub const view = part.part(
             disabled,
             if (kind == .fill) accentInk else ink_zig.dimmed,
-            part.face(content, fillOf, tokens.radius.l)
+            surface
                 .scale(ui.animate(part.insetOf, tokens.spring))
                 .onTap(part.guard)
                 .onTap(action),

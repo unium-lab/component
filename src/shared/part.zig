@@ -102,6 +102,10 @@ pub fn sunkenOf(theme: *const Theme) Color {
     return theme.palette().sunken;
 }
 
+pub fn outlineOf(theme: *const Theme) Border {
+    return tokens.outline(theme.palette());
+}
+
 pub fn Switched(Target: type) type {
     return struct {
         pub fn fillOf(disabling: *const Disabled, owner: *const Target.Owner, theme: *const Theme) Color {

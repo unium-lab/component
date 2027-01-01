@@ -1,6 +1,5 @@
 const std = @import("std");
 const ui = @import("ui");
-const Border = ui.gfx.Border;
 const Color = ui.gfx.Color;
 
 const Disabled = @import("../shared/disabled.zig").Disabled;
@@ -66,7 +65,7 @@ fn Combobox(
             .frame(.{
             .width = width,
             .height = tokens.button_height,
-        }), part.sunkenOf, edgeOf, tokens.radius.l);
+        }), part.sunkenOf, part.outlineOf, tokens.radius.l);
 
         const catcher = ui.when(isOpen, ui.overlay(.at(0, 0), ui.shape(.rectangle)
             .fill(Color.transparent)
@@ -74,7 +73,7 @@ fn Combobox(
 
         const surface = ui.shape(.rectangle)
             .fill(ui.animate(surfaceOf, tokens.motion))
-            .stroke(ui.animate(edgeOf, tokens.motion))
+            .stroke(ui.animate(part.outlineOf, tokens.motion))
             .radius(tokens.radius.l);
 
         const panel = ui.when(isOpen, ui.column(each(Row))
@@ -277,10 +276,6 @@ fn Combobox(
 
         fn surfaceOf(theme: *const Theme) Color {
             return theme.palette().base;
-        }
-
-        fn edgeOf(theme: *const Theme) Border {
-            return tokens.outline(theme.palette());
         }
     };
 }
