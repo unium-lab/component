@@ -153,9 +153,9 @@ fn Combobox(
                 }
 
                 fn rowOf(self: *const Self, theme: *const Theme) Color {
-                    const palette = theme.palette();
+                    const sunken = theme.palette().sunken;
 
-                    return tokens.veilOf(palette.base, if (self.active == index) palette.sunken else palette.base);
+                    return if (self.active == index) sunken else sunken.alpha(0);
                 }
 
                 fn aim(self: *Self, pointer: ui.input.Pointer) bool {

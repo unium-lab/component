@@ -18,10 +18,10 @@ const Kind = enum {
 
 fn ghostOf(disabling: *const Disabled, theme: *const Theme, touch: *const ui.Interaction) Color {
     const palette = theme.palette();
-    if (disabling.on) return tokens.veilOf(palette.base, palette.base);
+    if (disabling.on) return palette.sunken.alpha(0);
     if (touch.pressed) return palette.divider;
 
-    return tokens.veilOf(palette.base, if (touch.hovered) palette.sunken else palette.base);
+    return if (touch.hovered) palette.sunken else palette.sunken.alpha(0);
 }
 
 fn accentInk(theme: *const Theme) Ink {

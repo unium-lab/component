@@ -77,16 +77,9 @@ fn Toggle(
 
         fn knobOf(disabling: *const Disabled, owner: *const Target.Owner, theme: *const Theme) Color {
             const palette = theme.palette();
-            const is_on = Target.get(owner);
+            if (Target.get(owner)) return palette.ink;
 
-            if (disabling.on) {
-                return if (is_on)
-                    palette.sunken
-                else
-                    palette.disabled;
-            }
-
-            return if (is_on) palette.ink else palette.subtle;
+            return if (disabling.on) palette.disabled else palette.subtle;
         }
 
         fn placeOf(owner: *const Target.Owner) ui.Point {

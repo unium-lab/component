@@ -4,7 +4,6 @@ const Color = ui.gfx.Color;
 
 pub const scales = @import("scales.zig");
 const Scale = scales.Scale;
-pub const veilOf = scales.veilOf;
 
 pub const Palette = struct {
     base: Color,
@@ -30,11 +29,16 @@ const Tints = struct {
 
 fn paletteOf(comptime neutral: Scale, comptime tints: Tints) Palette {
     const base = neutral.step(0);
+    const sunken = neutral.veil(base, 100);
+
+    // Half a step, as the scale has none between 0 and 100.
+    var surface = sunken;
+    surface.a /= 2;
 
     return .{
         .base = base,
-        .surface = neutral.step(100),
-        .sunken = neutral.step(200),
+        .surface = surface,
+        .sunken = sunken,
         .divider = neutral.veil(base, 300),
         .border = neutral.veil(base, 400),
         .text = neutral.step(900),
