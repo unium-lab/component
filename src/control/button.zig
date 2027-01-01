@@ -7,6 +7,7 @@ const Ink = ink_zig.Ink;
 const isIcon = @import("../display/icon.zig").isIcon;
 const part = @import("../shared/part.zig");
 const tokens = @import("../design/tokens.zig");
+const ButtonSize = tokens.ButtonSize;
 const space = tokens.space;
 const Theme = tokens.Theme;
 
@@ -29,19 +30,19 @@ fn accentInk(theme: *const Theme) Ink {
 }
 
 const Shape = struct {
-    height: f32 = tokens.button_height,
+    size: ButtonSize = .md,
     square: bool = false,
 
-    fn sized(self: Shape, height: f32) Shape {
+    fn sized(self: Shape, size: ButtonSize) Shape {
         return .{
-            .height = height,
+            .size = size,
             .square = self.square,
         };
     }
 
     fn squared(self: Shape) Shape {
         return .{
-            .height = self.height,
+            .size = self.size,
             .square = true,
         };
     }
@@ -58,8 +59,9 @@ fn Button(
         const Self = @This();
 
         const is_square = shape.square or (body.len == 1 and isIcon(body[0]));
-        const side: ?f32 = if (is_square) shape.height else null;
-        const across = space.m * shape.height / tokens.height;
+        const height = shape.size.height;
+        const side: ?f32 = if (is_square) height else null;
+        const across = space.m * height / tokens.height;
 
         const content = ui.row(body)
             .gap(space.s)
@@ -68,13 +70,13 @@ fn Button(
             .frame(.{
             .width = side,
             .height = side,
-            .min_height = shape.height,
+            .min_height = height,
         });
 
         const surface = switch (kind) {
-            .fill => part.face(content, part.accentOf, tokens.radius.l),
-            .ghost => part.face(content, ghostOf, tokens.radius.l),
-            .plain => part.outlined(content, part.sunkenOf, part.outlineOf, tokens.radius.l),
+            .fill => part.face(content, part.accentOf, shape.size.radius),
+            .ghost => part.face(content, ghostOf, shape.size.radius),
+            .plain => part.outlined(content, part.sunkenOf, part.outlineOf, shape.size.radius),
         };
 
         pub const view = part.part(
@@ -94,7 +96,7 @@ fn Button(
             return .{};
         }
 
-        pub fn size(_: Self, comptime to: f32) Button(body, kind, action, disabled, shape.sized(to)) {
+        pub fn size(_: Self, comptime to: ButtonSize) Button(body, kind, action, disabled, shape.sized(to)) {
             return .{};
         }
 

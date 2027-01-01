@@ -114,6 +114,24 @@ pub const height: f32 = 36;
 pub const button_height: f32 = 32;
 pub const icon: f32 = 16;
 
+pub const ButtonSize = struct {
+    height: f32,
+    radius: f32,
+
+    pub const l: ButtonSize = .{
+        .height = 40,
+        .radius = 16,
+    };
+    pub const md: ButtonSize = .{
+        .height = button_height,
+        .radius = radius.l,
+    };
+    pub const s: ButtonSize = .{
+        .height = 24,
+        .radius = radius.m,
+    };
+};
+
 pub const press = struct {
     pub const by: f32 = 0.9;
     pub const inset: f32 = 1.5;
