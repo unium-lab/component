@@ -54,7 +54,7 @@ pub fn filled(
         .radius(radius);
 }
 
-fn ringed(radius: f32) @TypeOf(ui.shape(.rectangle).stroke(ui.animate(ringOf, tokens.motion)).padding(0)) {
+pub fn ringed(radius: f32) @TypeOf(ui.shape(.rectangle).stroke(ui.animate(ringOf, tokens.motion)).padding(0)) {
     const out = ring.width + ring.offset;
 
     return ui.shape(.rectangle)
