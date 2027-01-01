@@ -6,6 +6,7 @@ const button_zig = @import("control/button.zig");
 pub const button = button_zig.button;
 pub const fillButton = button_zig.fillButton;
 pub const ghostButton = button_zig.ghostButton;
+pub const outlineButton = button_zig.outlineButton;
 pub const checkbox = @import("control/checkbox.zig").checkbox;
 const combobox_zig = @import("control/combobox.zig");
 pub const combobox = combobox_zig.combobox;

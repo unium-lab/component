@@ -14,6 +14,7 @@ const Theme = tokens.Theme;
 const Kind = enum {
     fill,
     ghost,
+    outline,
     plain,
 };
 
@@ -25,8 +26,23 @@ fn ghostOf(disabling: *const Disabled, theme: *const Theme, touch: *const ui.Int
     return if (touch.hovered) palette.sunken else palette.sunken.alpha(0);
 }
 
+// Looks like a tab that is not chosen.
+fn hollowOf(disabling: *const Disabled, theme: *const Theme, touch: *const ui.Interaction) Color {
+    const palette = theme.palette();
+    if (disabling.on) return palette.surface.alpha(0);
+    if (touch.pressed) return palette.sunken;
+
+    return if (touch.hovered) palette.surface else palette.surface.alpha(0);
+}
+
 fn accentInk(theme: *const Theme) Ink {
     return .{ .color = theme.palette().ink };
+}
+
+fn subtleInk(disabling: *const Disabled, theme: *const Theme) Ink {
+    const palette = theme.palette();
+
+    return .{ .color = if (disabling.on) palette.disabled else palette.subtle };
 }
 
 const Shape = struct {
@@ -76,12 +92,19 @@ fn Button(
         const surface = switch (kind) {
             .fill => part.face(content, part.accentOf, shape.size.radius),
             .ghost => part.face(content, ghostOf, shape.size.radius),
+            .outline => part.outlined(content, hollowOf, part.outlineOf, shape.size.radius),
             .plain => part.outlined(content, part.sunkenOf, part.outlineOf, shape.size.radius),
+        };
+
+        const inkOf = switch (kind) {
+            .fill => accentInk,
+            .ghost, .plain => ink_zig.dimmed,
+            .outline => subtleInk,
         };
 
         pub const view = part.part(
             disabled,
-            if (kind == .fill) accentInk else ink_zig.dimmed,
+            inkOf,
             surface
                 .scale(ui.animate(part.insetOf, tokens.spring))
                 .onTap(part.guard)
@@ -111,6 +134,10 @@ pub fn button(comptime body: anytype) Button(body, .plain, part.nothing, part.ne
 }
 
 pub fn ghostButton(comptime body: anytype) Button(body, .ghost, part.nothing, part.never, .{}) {
+    return .{};
+}
+
+pub fn outlineButton(comptime body: anytype) Button(body, .outline, part.nothing, part.never, .{}) {
     return .{};
 }
 
